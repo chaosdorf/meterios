@@ -6,14 +6,79 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		A7FA4CB72D9E8FF5005ACDBB /* meterios-watch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = A7FA4CAA2D9E8FF1005ACDBB /* meterios-watch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A7FA4CB52D9E8FF5005ACDBB /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A7F97A862D8DD542004EF4ED /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A7FA4CA92D9E8FF1005ACDBB;
+			remoteInfo = "meterios-watch Watch App";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		A7C3C98C2D9D67EB00731E27 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				A7FA4CB72D9E8FF5005ACDBB /* meterios-watch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
 		A7F97A8E2D8DD542004EF4ED /* meterios.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = meterios.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A7FA4CAA2D9E8FF1005ACDBB /* meterios-watch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "meterios-watch.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		A7FA4CBE2D9E90B0005ACDBB /* Exceptions for "meterios" folder in "meterios-watch" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				BackendConnector.swift,
+			);
+			target = A7FA4CA92D9E8FF1005ACDBB /* meterios-watch */;
+		};
+		A7FA4CCB2D9E9564005ACDBB /* Exceptions for "common" folder in "meterios-watch" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				SalutManager.swift,
+				types/Drink.swift,
+				types/User.swift,
+				WCManager.swift,
+			);
+			target = A7FA4CA92D9E8FF1005ACDBB /* meterios-watch */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		A7F97A902D8DD542004EF4ED /* meterios */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				A7FA4CBE2D9E90B0005ACDBB /* Exceptions for "meterios" folder in "meterios-watch" target */,
+			);
 			path = meterios;
+			sourceTree = "<group>";
+		};
+		A7FA4CAB2D9E8FF1005ACDBB /* meterios-watch */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "meterios-watch";
+			sourceTree = "<group>";
+		};
+		A7FA4CC62D9E94BD005ACDBB /* common */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				A7FA4CCB2D9E9564005ACDBB /* Exceptions for "common" folder in "meterios-watch" target */,
+			);
+			path = common;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -26,13 +91,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A7FA4CA72D9E8FF1005ACDBB /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		A7F97A852D8DD542004EF4ED = {
 			isa = PBXGroup;
 			children = (
+				A7FA4CC62D9E94BD005ACDBB /* common */,
 				A7F97A902D8DD542004EF4ED /* meterios */,
+				A7FA4CAB2D9E8FF1005ACDBB /* meterios-watch */,
 				A7F97A8F2D8DD542004EF4ED /* Products */,
 			);
 			sourceTree = "<group>";
@@ -41,6 +115,7 @@
 			isa = PBXGroup;
 			children = (
 				A7F97A8E2D8DD542004EF4ED /* meterios.app */,
+				A7FA4CAA2D9E8FF1005ACDBB /* meterios-watch.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -55,19 +130,44 @@
 				A7F97A8A2D8DD542004EF4ED /* Sources */,
 				A7F97A8B2D8DD542004EF4ED /* Frameworks */,
 				A7F97A8C2D8DD542004EF4ED /* Resources */,
+				A7C3C98C2D9D67EB00731E27 /* Embed Watch Content */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				A7FA4CB62D9E8FF5005ACDBB /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				A7F97A902D8DD542004EF4ED /* meterios */,
+				A7FA4CC62D9E94BD005ACDBB /* common */,
 			);
 			name = meterios;
 			packageProductDependencies = (
 			);
 			productName = meterios;
 			productReference = A7F97A8E2D8DD542004EF4ED /* meterios.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A7FA4CA92D9E8FF1005ACDBB /* meterios-watch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A7FA4CB82D9E8FF5005ACDBB /* Build configuration list for PBXNativeTarget "meterios-watch" */;
+			buildPhases = (
+				A7FA4CA62D9E8FF1005ACDBB /* Sources */,
+				A7FA4CA72D9E8FF1005ACDBB /* Frameworks */,
+				A7FA4CA82D9E8FF1005ACDBB /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				A7FA4CAB2D9E8FF1005ACDBB /* meterios-watch */,
+			);
+			name = "meterios-watch";
+			packageProductDependencies = (
+			);
+			productName = "meterios-watch Watch App";
+			productReference = A7FA4CAA2D9E8FF1005ACDBB /* meterios-watch.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -81,6 +181,9 @@
 				LastUpgradeCheck = 1620;
 				TargetAttributes = {
 					A7F97A8D2D8DD542004EF4ED = {
+						CreatedOnToolsVersion = 16.2;
+					};
+					A7FA4CA92D9E8FF1005ACDBB = {
 						CreatedOnToolsVersion = 16.2;
 					};
 				};
@@ -100,12 +203,20 @@
 			projectRoot = "";
 			targets = (
 				A7F97A8D2D8DD542004EF4ED /* meterios */,
+				A7FA4CA92D9E8FF1005ACDBB /* meterios-watch */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		A7F97A8C2D8DD542004EF4ED /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A7FA4CA82D9E8FF1005ACDBB /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -122,7 +233,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A7FA4CA62D9E8FF1005ACDBB /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A7FA4CB62D9E8FF5005ACDBB /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A7FA4CA92D9E8FF1005ACDBB /* meterios-watch */;
+			targetProxy = A7FA4CB52D9E8FF5005ACDBB /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		A7F97A9A2D8DD54B004EF4ED /* Debug */ = {
@@ -272,7 +398,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = space.chaosdorf.meterios;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -309,7 +435,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = space.chaosdorf.meterios;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -319,6 +445,64 @@
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		A7FA4CB92D9E8FF5005ACDBB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 3RNVF52786;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Meterios;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = space.chaosdorf.meterios;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = space.chaosdorf.meterios.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 8.7;
+			};
+			name = Debug;
+		};
+		A7FA4CBA2D9E8FF5005ACDBB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 3RNVF52786;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Meterios;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = space.chaosdorf.meterios;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.1;
+				PRODUCT_BUNDLE_IDENTIFIER = space.chaosdorf.meterios.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 8.7;
 			};
 			name = Release;
 		};
@@ -339,6 +523,15 @@
 			buildConfigurations = (
 				A7F97A9D2D8DD54B004EF4ED /* Debug */,
 				A7F97A9E2D8DD54B004EF4ED /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A7FA4CB82D9E8FF5005ACDBB /* Build configuration list for PBXNativeTarget "meterios-watch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A7FA4CB92D9E8FF5005ACDBB /* Debug */,
+				A7FA4CBA2D9E8FF5005ACDBB /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

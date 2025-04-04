@@ -2,6 +2,6 @@
 
 # meterios
 
-*Pick your poison*, now on iOS.
+*Pick your poison*, now on iOS & watchOS.
 
 

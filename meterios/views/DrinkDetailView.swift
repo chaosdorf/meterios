@@ -65,7 +65,7 @@ struct DrinkDetail: View {
                                 }.fixedSize()
                                 Divider()
                                 VStack {
-                                    Text(String(format: "%.2f€", drink.price)).fontWeight(.bold)
+                                    Text(String(format: "%.2f€", drink.GetPrice())).fontWeight(.bold)
                                     Text("Price").fontWeight(Font.Weight.thin)
                                 }
                             }
@@ -89,7 +89,7 @@ struct DrinkDetail: View {
                 HStack {
                     Text("Total sum:")
                     Spacer()
-                    Text(String(format: "%.2f€", self.drink.price * Float(self.drinkAmount))).fontWeight(.bold)
+                    Text(String(format: "%.2f€", self.drink.GetPrice() * Float(self.drinkAmount))).fontWeight(.bold)
                 }
             }
             

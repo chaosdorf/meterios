@@ -25,15 +25,6 @@ struct TransactionView: View {
     @State var backendBookTimer: Timer?
     @State var backendTimerReady: Bool = false
     
-    let salutes: Array<String> = [
-        "Prost!", "Guten!", "Kippis!", "Cheers!", "Chin-Chin!", "Zum Wohl!", "Salut!", "לחיים",
-        "Jamas!", // thanks cocorilla
-        "Budmo!", "за здоровье!", "Sláinte!", "乾杯", "Noroc!", // thanks ChaosAyumi
-    ]
-    func getSalute() -> String {
-        return salutes[Int.random(in: 0..<salutes.count)]
-    }
-    
     init(drinkID: Int, drinkAmount: Int) {
         self.drinkID = drinkID
         self.drinkAmount = drinkAmount
@@ -54,7 +45,7 @@ struct TransactionView: View {
                 for _ in 1...drinkAmount {
                     try await BackendConnector().BookDrink(baseAddr: meteHostAddr, userID: meteUserID, drinkID: drinkID)
                 }
-                statusLine = getSalute()
+                statusLine = SalutManager.getSalute()
                 backendTimerReady = true
                 maybeDismiss()
             } catch {
