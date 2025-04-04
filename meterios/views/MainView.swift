@@ -12,6 +12,7 @@ struct MainView: View {
     @AppStorage("meteHostAddr") private var meteHostAddr = ""
     @AppStorage("meteUserID") private var meteUserID = -1
     
+    @State private var favouriteDrinks: Array<Drink> = []
     @State private var availableDrinks: Array<Drink> = []
     @State private var outOfOrderDrinks: Array<Drink> = []
     @State private var user: User = User.init(meteID: 0, displayName: "", displayImageURL: "", balance: 0.00)
@@ -24,8 +25,9 @@ struct MainView: View {
             do {
                 user = try await BackendConnector().GetUser(baseAddr: meteHostAddr, userID: meteUserID)
                 let drinks = try await BackendConnector().GetDrinks(baseAddr: meteHostAddr)
-                availableDrinks = drinks.filter({ $0.active })
-                outOfOrderDrinks = drinks.filter({ !$0.active })
+                favouriteDrinks = drinks.filter({ FavouritesManager.default.IsFavourite($0.id) && $0.active })
+                availableDrinks = drinks.filter({ !FavouritesManager.default.IsFavourite($0.id) && $0.active })
+                outOfOrderDrinks = drinks.filter({ !FavouritesManager.default.IsFavourite($0.id) && !$0.active })
             } catch {
                 let _ = Logger().error("Failed to update from \(meteHostAddr): \(error)")
             }
@@ -73,6 +75,18 @@ struct MainView: View {
                         }
                         
                         // Drinks list
+                        if !favouriteDrinks.isEmpty {
+                            Section(header: Text("Favourites")) {
+                                ForEach(favouriteDrinks) { drink in
+                                    NavigationLink(drink.name) {
+                                        DrinkDetail(drink: drink).onDisappear(perform: {
+                                            update()
+                                            scrollViewReader.scrollTo("topAnchor", anchor: .top)
+                                        })
+                                    }
+                                }
+                            }
+                        }
                         if !availableDrinks.isEmpty {
                             Section(header: Text("Available")) {
                                 ForEach(availableDrinks) { drink in

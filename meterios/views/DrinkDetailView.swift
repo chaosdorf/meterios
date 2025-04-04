@@ -17,6 +17,8 @@ struct DrinkDetail: View {
     @State var shouldShowTransactionSheet = false
     @State var overrideDeactivatedState: Bool = false
     
+    @State var isFavourite: Bool = false
+    
     @Environment(\.dismiss) private var dismiss
     
     init(drink: Drink) {
@@ -73,6 +75,17 @@ struct DrinkDetail: View {
                     }.fixedSize()
                     Spacer()
                 }
+            }
+            
+            // Favourites
+            Section() {
+                Toggle("Favourite", isOn: $isFavourite).toggleStyle(SwitchToggleStyle(tint: .blue))
+                    .onAppear(perform: {
+                        isFavourite = FavouritesManager.default.IsFavourite(drink.id)
+                    })
+                    .onDisappear(perform: {
+                        FavouritesManager.default.SetFavourite(drinkID: self.drink.id, shouldBeFavourite: isFavourite)
+                    })
             }
             
             // Summary
