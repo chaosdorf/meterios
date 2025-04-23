@@ -50,6 +50,7 @@
 		A7FA4CCB2D9E9564005ACDBB /* Exceptions for "common" folder in "meterios-watch" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
+				AsyncImageWithPlaceholder.swift,
 				Localizable.xcstrings,
 				SalutManager.swift,
 				types/Drink.swift,

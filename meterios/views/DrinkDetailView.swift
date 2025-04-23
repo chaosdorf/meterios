@@ -33,29 +33,7 @@ struct DrinkDetail: View {
                     Spacer()
                     VStack() {
                         // Displays the drink image asynchronously
-                        AsyncImage(url: URL(string: "https://\(meteHostAddr)/\(drink.logoURL)")) { phase in
-                            if let image = phase.image {
-                                // Image loaded
-                                image
-                                    .resizable()
-                                    .aspectRatio(contentMode: .fit)
-                                    .frame(width: 300, height: 300)
-                                    .clipShape(RoundedRectangle(cornerRadius: 8.0))
-                            } else if phase.error != nil {
-                                // Error, display a dummy image (question mark)
-                                let _ = Logger().error("Failed to load drink image for \(drink.name): \(phase.error)")
-                                ZStack {
-                                    RoundedRectangle(cornerRadius: 8.0).foregroundStyle(.white).tint(.gray).frame(width: 300, height: 300)
-                                    Text("?").fontWeight(.bold)
-                                }
-                            } else {
-                                // Loading Placeholder
-                                ZStack {
-                                    RoundedRectangle(cornerRadius: 8.0).foregroundStyle(.white).tint(.gray).frame(width: 300, height: 300)
-                                    ProgressView()
-                                }
-                            }
-                        }.fixedSize()
+                        AsyncImageWithPlaceholder(url: URL(string: "https://\(meteHostAddr)/\(drink.logoURL)"), width: 300, height: 300).fixedSize()
                         
                         // Basic drink information
                         VStack(alignment: .center) {

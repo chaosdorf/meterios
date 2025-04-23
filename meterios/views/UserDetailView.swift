@@ -22,16 +22,7 @@ struct UserDetailView: View {
                     Spacer()
                     VStack(alignment: .center) {
                         // User image
-                        AsyncImage(
-                            url: URL(string: user.displayImageURL),
-                            content: { image in image.resizable().aspectRatio(contentMode: .fill).frame(width: 256, height: 256).clipShape(Circle()) },
-                            placeholder: {
-                                ZStack {
-                                    Circle().fill(.gray).frame(width: 256, height: 256)
-                                    ProgressView()
-                                }
-                            }
-                        ).fixedSize()
+                        AsyncImageWithPlaceholder(url: URL(string: user.displayImageURL), width: 256, height: 256).clipShape(Circle())
                         
                         // Basic info about user
                         VStack(alignment: .center) {

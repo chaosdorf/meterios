@@ -15,7 +15,7 @@ struct MainView: View {
     @State private var favouriteDrinks: Array<Drink> = []
     @State private var availableDrinks: Array<Drink> = []
     @State private var outOfOrderDrinks: Array<Drink> = []
-    @State private var user: User = User.init(meteID: 0, displayName: "", displayImageURL: "", balance: 0.00)
+    @State private var user: User?
     
     @Environment(\.dismiss) var dismiss
     
@@ -23,7 +23,9 @@ struct MainView: View {
     func update() {
         Task {
             do {
+                // Load user
                 user = try await BackendConnector().GetUser(baseAddr: meteHostAddr, userID: meteUserID)
+                // Load drinks
                 let drinks = try await BackendConnector().GetDrinks(baseAddr: meteHostAddr)
                 favouriteDrinks = drinks.filter({ FavouritesManager.default.IsFavourite($0.id) && $0.active })
                 availableDrinks = drinks.filter({ !FavouritesManager.default.IsFavourite($0.id) && $0.active })
@@ -42,29 +44,7 @@ struct MainView: View {
                         update()
                     })
                 }, label: {
-                    AsyncImage(url: URL(string: "https://\(meteHostAddr)/\(drink.logoURL)")) { phase in
-                        if let image = phase.image {
-                            // Image loaded
-                            image
-                                .resizable()
-                                .aspectRatio(contentMode: .fit)
-                                .frame(width: 32, height: 32)
-                                .clipShape(RoundedRectangle(cornerRadius: 8.0))
-                        } else if phase.error != nil {
-                            // Error, display a dummy image (question mark)
-                            let _ = Logger().error("Failed to load drink image for \(drink.name): \(phase.error)")
-                            ZStack {
-                                RoundedRectangle(cornerRadius: 8.0).foregroundStyle(.white).tint(.gray).frame(width: 32, height: 32)
-                                Text("?").fontWeight(.bold)
-                            }
-                        } else {
-                            // Loading Placeholder
-                            ZStack {
-                                RoundedRectangle(cornerRadius: 8.0).foregroundStyle(.white).tint(.gray).frame(width: 32, height: 32)
-                                ProgressView()
-                            }
-                        }
-                    }.fixedSize()
+                    AsyncImageWithPlaceholder(url: URL(string: "https://\(meteHostAddr)/\(drink.logoURL)"), width: 32, height: 32)
                     Text(drink.name)
                 })
             }
@@ -78,23 +58,13 @@ struct MainView: View {
                     List () {
                         // Account
                         Section(header: Text(String(localized: "ACCOUNT")).id("topAnchor")) {
-                            NavigationLink(destination: UserDetailView(user: user)) {
+                            NavigationLink(destination: UserDetailView(user: user!)) {
                                 Button(action: {
                                     dismiss()
                                 }) {
                                     HStack {
                                         // Profile Image
-                                        AsyncImage(
-                                            url: URL(string: user.displayImageURL),
-                                            content: { image in image.resizable().aspectRatio(contentMode: .fill).frame(width: 64, height: 64).clipShape(Circle()) },
-                                            placeholder: {
-                                                ZStack {
-                                                    Circle().fill(.gray).frame(width: 64, height: 64)
-                                                    ProgressView()
-                                                }
-                                            }
-                                        ).fixedSize()
-                                        
+                                        AsyncImageWithPlaceholder(url: URL(string: user!.displayImageURL), width: 64, height: 64).clipShape(Circle()).fixedSize()
                                         Spacer(minLength: 16.0)
                                         
                                         // Account, Address & Balance
