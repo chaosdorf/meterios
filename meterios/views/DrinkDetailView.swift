@@ -63,12 +63,12 @@ struct DrinkDetail: View {
                             HStack {
                                 VStack {
                                     Text(String(format: "%img", drink.caffeine)).fontWeight(.bold)
-                                    Text("Caffeine").fontWeight(Font.Weight.thin)
+                                    Text(String(localized: "CAFFEINE")).fontWeight(Font.Weight.thin)
                                 }.fixedSize()
                                 Divider()
                                 VStack {
-                                    Text(String(format: "%.2f€", drink.GetPrice())).fontWeight(.bold)
-                                    Text("Price").fontWeight(Font.Weight.thin)
+                                    Text(drink.GetPrice().formatted(.currency(code: "EUR"))).fontWeight(.bold)
+                                    Text(String(localized: "PRICE")).fontWeight(Font.Weight.thin)
                                 }
                             }
                         }
@@ -79,7 +79,7 @@ struct DrinkDetail: View {
             
             // Favourites
             Section() {
-                Toggle("Favourite", isOn: $isFavourite).toggleStyle(SwitchToggleStyle(tint: .blue))
+                Toggle(String(localized: "FAVOURITE"), isOn: $isFavourite).toggleStyle(SwitchToggleStyle(tint: .blue))
                     .onAppear(perform: {
                         isFavourite = FavouritesManager.default.IsFavourite(drink.id)
                     })
@@ -90,7 +90,7 @@ struct DrinkDetail: View {
             
             // Summary
             Section {
-                Stepper("Amount: **\(self.drinkAmount)x**", onIncrement: {
+                Stepper(String(format: String(localized: "AMOUNT_FMT"), self.drinkAmount), onIncrement: {
                     if self.drinkAmount < 10 {
                         self.drinkAmount += 1
                     }
@@ -100,18 +100,18 @@ struct DrinkDetail: View {
                     }
                 })
                 HStack {
-                    Text("Total sum:")
+                    Text(String(localized: "TOTAL_SUM"))
                     Spacer()
-                    Text(String(format: "%.2f€", self.drink.GetPrice() * Float(self.drinkAmount))).fontWeight(.bold)
+                    Text((self.drink.GetPrice() * Float(self.drinkAmount)).formatted(.currency(code: "EUR"))).fontWeight(.bold)
                 }
             }
             
             // Warning for inactive bewerages
             if !drink.active {
                 Section(
-                    header: Text("\(drink.name) is marked inactive."),
+                    header: Text(String(format: String(localized: "INACTIVE_FMT"), drink.name)),
                     content: {
-                        Toggle("\(drink.name) is available", isOn: $overrideDeactivatedState).toggleStyle(SwitchToggleStyle(tint: .green))
+                        Toggle(String(format: String(localized: "AVAILABLE_FMT"), drink.name), isOn: $overrideDeactivatedState).toggleStyle(SwitchToggleStyle(tint: .green))
                 })
             }
             
@@ -120,7 +120,7 @@ struct DrinkDetail: View {
                 // Open the transaction sheet
                 shouldShowTransactionSheet = true
             }) {
-                Text("Poison picked!").frame(maxWidth: .infinity)
+                Text(String(localized: "POISON_PICKED")).frame(maxWidth: .infinity)
             }.tint(.green).disabled(!drink.active && !overrideDeactivatedState)
         }
         

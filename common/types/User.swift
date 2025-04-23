@@ -23,7 +23,7 @@ struct User: Decodable, Identifiable, Hashable {
         self.meteID = try container.decode(Int.self, forKey: .id)
         self.displayName = try container.decode(String.self, forKey: .name)
         self.displayImageURL = String(
-            format: "https://secure.gravatar.com/avatar/%@",
+            format: "https://secure.gravatar.com/avatar/%@?s=300",
             Insecure.MD5.hash(
                 // e-mails may be empty as they are not required during the registration process in Mete
                 // however, Gravatar requires them for the profile picture functionality.

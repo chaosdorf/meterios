@@ -27,20 +27,57 @@ struct MainView: View {
                 let drinks = try await BackendConnector().GetDrinks(baseAddr: meteHostAddr)
                 favouriteDrinks = drinks.filter({ FavouritesManager.default.IsFavourite($0.id) && $0.active })
                 availableDrinks = drinks.filter({ !FavouritesManager.default.IsFavourite($0.id) && $0.active })
-                outOfOrderDrinks = drinks.filter({ !FavouritesManager.default.IsFavourite($0.id) && !$0.active })
+                outOfOrderDrinks = drinks.filter({ !$0.active })
             } catch {
                 let _ = Logger().error("Failed to update from \(meteHostAddr): \(error)")
             }
         }
     }
     
+    func drinkSection(title: String, drinks: Array<Drink>) -> some View {
+        Section(header: Text(title)) {
+            ForEach(drinks) { drink in
+                NavigationLink(destination: {
+                    DrinkDetail(drink: drink).onDisappear(perform: {
+                        update()
+                    })
+                }, label: {
+                    AsyncImage(url: URL(string: "https://\(meteHostAddr)/\(drink.logoURL)")) { phase in
+                        if let image = phase.image {
+                            // Image loaded
+                            image
+                                .resizable()
+                                .aspectRatio(contentMode: .fit)
+                                .frame(width: 32, height: 32)
+                                .clipShape(RoundedRectangle(cornerRadius: 8.0))
+                        } else if phase.error != nil {
+                            // Error, display a dummy image (question mark)
+                            let _ = Logger().error("Failed to load drink image for \(drink.name): \(phase.error)")
+                            ZStack {
+                                RoundedRectangle(cornerRadius: 8.0).foregroundStyle(.white).tint(.gray).frame(width: 32, height: 32)
+                                Text("?").fontWeight(.bold)
+                            }
+                        } else {
+                            // Loading Placeholder
+                            ZStack {
+                                RoundedRectangle(cornerRadius: 8.0).foregroundStyle(.white).tint(.gray).frame(width: 32, height: 32)
+                                ProgressView()
+                            }
+                        }
+                    }.fixedSize()
+                    Text(drink.name)
+                })
+            }
+        }
+    }
+
     var body: some View {
         ScrollViewReader { scrollViewReader in
             NavigationView {
                 VStack(alignment: .leading) {
                     List () {
                         // Account
-                        Section(header: Text("Account").id("topAnchor")) {
+                        Section(header: Text(String(localized: "ACCOUNT")).id("topAnchor")) {
                             NavigationLink(destination: UserDetailView(user: user)) {
                                 Button(action: {
                                     dismiss()
@@ -65,7 +102,7 @@ struct MainView: View {
                                             HStack {
                                                 Text(user.displayName).fontWeight(.bold)
                                                 Divider()
-                                                Text(String(format: "%.2f€", user.balance)).foregroundStyle(user.balance > 0 ? .green : .red)
+                                                Text(user.balance.formatted(.currency(code: "EUR"))).foregroundStyle(user.balance > 0 ? .green : .red)
                                             }.fixedSize()
                                             Text("\(meteHostAddr)").fontWeight(.thin)
                                         }.fixedSize()
@@ -76,39 +113,29 @@ struct MainView: View {
                         
                         // Drinks list
                         if !favouriteDrinks.isEmpty {
-                            Section(header: Text("Favourites")) {
-                                ForEach(favouriteDrinks) { drink in
-                                    NavigationLink(drink.name) {
-                                        DrinkDetail(drink: drink).onDisappear(perform: {
-                                            update()
-                                            scrollViewReader.scrollTo("topAnchor", anchor: .top)
-                                        })
-                                    }
-                                }
-                            }
+                            drinkSection(title: String(localized: "FAVOURITES"), drinks: favouriteDrinks)
                         }
                         if !availableDrinks.isEmpty {
-                            Section(header: Text("Available")) {
-                                ForEach(availableDrinks) { drink in
-                                    NavigationLink(drink.name) {
-                                        DrinkDetail(drink: drink).onDisappear(perform: {
-                                            update()
-                                            scrollViewReader.scrollTo("topAnchor", anchor: .top)
-                                        })
-                                    }
-                                }
-                            }
+                            drinkSection(title: String(localized: "AVAILABLE_DRINKS"), drinks: availableDrinks)
                         }
                         if !outOfOrderDrinks.isEmpty {
-                            Section(header: Text("Out of stock")) {
-                                ForEach(outOfOrderDrinks) { drink in
-                                    NavigationLink(drink.name) {
-                                        DrinkDetail(drink: drink)
-                                    }
-                                }
-                            }
+                            drinkSection(title: String(localized: "OUT_OF_STOCK_DRINKS"), drinks: outOfOrderDrinks)
                         }
-                    }.navigationTitle("Meterios").refreshable(action: {
+                        // Catch a backend without drinks
+                        if favouriteDrinks.isEmpty && availableDrinks.isEmpty && outOfOrderDrinks.isEmpty {
+                            Section(content: {}, footer: {
+                                HStack(alignment: .center, content: {
+                                    Spacer()
+                                    VStack() {
+                                        Image(systemName: "bolt.horizontal.circle.fill").font(.title).foregroundStyle(.gray)
+                                        Spacer(minLength: 8)
+                                        Text(String(localized: "NO_DRINKS")).font(.title).foregroundStyle(.gray)
+                                    }
+                                    Spacer()
+                                })
+                            })
+                        }
+                    }.navigationTitle(String(localized: "METERIOS")).refreshable(action: {
                         update()
                     })
                 }

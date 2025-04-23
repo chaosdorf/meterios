@@ -11,7 +11,7 @@ struct TransactionView: View {
     private var wcMgr: WCManager
     private var drinkID: Int
     
-    @State var statusLine = "Booking..."
+    @State var statusLine = String(localized: "BOOKING")
     
     @Environment(\.dismiss) private var dismiss
     

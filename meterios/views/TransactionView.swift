@@ -14,7 +14,7 @@ struct TransactionView: View {
     var drinkID: Int
     var drinkAmount: Int
     
-    @State var statusLine = "Contacting Mete backend..."
+    @State var statusLine = String(localized: "CONTACTING_BACKEND")
     
     @Environment(\.dismiss) private var dismiss
     
@@ -50,7 +50,7 @@ struct TransactionView: View {
                 maybeDismiss()
             } catch {
                 // Error occurred
-                statusLine = "Error in communication"
+                statusLine = String(localized: "ERROR_IN_COMMUNICATION")
                 print(error)
             }
         }

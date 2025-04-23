@@ -40,7 +40,7 @@ struct SetupView: View {
         saveButtonEnabled = false
         
         // Update status
-        connectionStatus = "Connecting to \(tmpAddress)"
+        connectionStatus = String(format: String(localized: "CONNECTING_TO_FMT"), tmpAddress)
         connectionStatusIcon = "network"
         connectionStatusColor = .blue
         connectionStatusProgressVisible = true
@@ -55,7 +55,7 @@ struct SetupView: View {
             do {
                 // Try out the connection
                 tmpUsers = try await BackendConnector().GetUsers(baseAddr: tmpAddress)
-                connectionStatus = "Connection successful"
+                connectionStatus = String(localized: "CONNECTION_SUCCESSFUL")
                 connectionStatusIcon = "checkmark.icloud.fill"
                 connectionStatusColor = .green
                 connectionStatusProgressVisible = false
@@ -90,8 +90,8 @@ struct SetupView: View {
                     .fixedSize()
                 Spacer()
                 VStack(alignment: .leading) {
-                    Text("Meterios").font(.title).fontWeight(.heavy).foregroundStyle(.white)
-                    Text("Pick your poison.").font(.title2).foregroundStyle(.white)
+                    Text(String(localized: "METERIOS")).font(.title).fontWeight(.heavy).foregroundStyle(.white)
+                    Text(String(localized: "METERIOS_SLOGAN")).font(.title2).foregroundStyle(.white)
                 }.fixedSize()
             }.fixedSize()
         }
@@ -109,11 +109,11 @@ struct SetupView: View {
                         tryConnect()
                     }
                 
-                Button("Connect", action: {
+                Button(String(localized: "CONNECT"), action: {
                     tryConnect()
                 })
             }, header: {
-                Text("Connection")
+                Text(String(localized: "CONNECTION"))
             }, footer: {
                 // Status bar
                 if connectionStatusVisible {
@@ -133,12 +133,11 @@ struct SetupView: View {
             
             // User selection
             if userListVisible {
-                Picker("Account", selection: $selectedUserID, content: {
+                Picker(String(localized: "ACCOUNT"), selection: $selectedUserID, content: {
                     ForEach(tmpUsers, id: \.self.meteID) { (user: User) in
                         Text(user.displayName).tag(user.displayName)
                     }
                 })
-                .pickerStyle(.inline)
                 .onChange(of: selectedUserID, {
                     saveButtonEnabled = true
                 })
@@ -151,7 +150,7 @@ struct SetupView: View {
                     meteUserID = selectedUserID
                     dismiss()
                 }) {
-                    Text("Save connection settings").frame(maxWidth: .infinity)
+                    Text(String(localized: "SAVE_CONNECTION_SETTINGS")).frame(maxWidth: .infinity)
                 }.tint(.green).disabled(!saveButtonEnabled)
             }
         }

@@ -40,14 +40,14 @@ struct UserDetailView: View {
                             // Balance and Mete backend address
                             HStack {
                                 VStack {
-                                    Text(String(format: "%.2f€", user.balance)).fontWeight(.bold)
+                                    Text(user.balance.formatted(.currency(code: "EUR"))).fontWeight(.bold)
                                         .foregroundStyle(user.balance > 0 ? .green : .red)
-                                    Text("Balance").fontWeight(Font.Weight.thin)
+                                    Text(String(localized: "BALANCE")).fontWeight(Font.Weight.thin)
                                 }.fixedSize()
                                 Divider()
                                 VStack {
                                     Text(String(meteHostAddr))
-                                    Text("Mete Server").fontWeight(Font.Weight.thin)
+                                    Text(String(localized: "METE_SERVER")).fontWeight(Font.Weight.thin)
                                 }
                             }
                         }.fixedSize()
@@ -61,7 +61,7 @@ struct UserDetailView: View {
                 Button(action: {
                     UIApplication.shared.open(URL(string: "https://\(meteHostAddr)/users/\(meteUserID)")!)
                 }) {
-                    Text("Open profile in browser").frame(maxWidth: .infinity)
+                    Text(String(localized: "OPEN_PROFILE_IN_BROWSER")).frame(maxWidth: .infinity)
                 }
             }
             
@@ -73,7 +73,7 @@ struct UserDetailView: View {
                     meteUserID = -1
                     dismiss()
                 }) {
-                    Text("Log out").frame(maxWidth: .infinity)
+                    Text(String(localized: "LOGOUT")).frame(maxWidth: .infinity)
                 }.tint(.red)
             }
         }
