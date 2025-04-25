@@ -9,17 +9,14 @@ import SwiftUI
 
 @main
 struct meteriosApp: App {
-    @AppStorage("meteHostAddr") private var meteHostAddr = ""
-    @AppStorage("meteUserID") private var meteUserID = -1
-    
     private var wcMgr = WCManager()
 
     var body: some Scene {
         WindowGroup {
-            if meteHostAddr == "" || meteUserID == -1 {
-                SetupView()
-            } else {
+            if AccountManager.default.CurrentAccount() != nil {
                 MainView()
+            } else {
+                SetupView()
             }
         }
     }

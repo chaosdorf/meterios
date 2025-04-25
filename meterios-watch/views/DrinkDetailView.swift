@@ -8,15 +8,15 @@
 import SwiftUI
 
 struct DrinkDetailView: View {
-    private var wcMgr: WCManager
+    @EnvironmentObject var wcMgr: WCManager
+
     private var drink: Drink
     
     @State var shouldShowTransactionSheet = false
     
     @Environment(\.dismiss) private var dismiss
         
-    init(wcMgr: WCManager, drink: Drink) {
-        self.wcMgr = wcMgr
+    init(drink: Drink) {
         self.drink = drink
     }
     
@@ -52,7 +52,7 @@ struct DrinkDetailView: View {
             // Sheet dismissed - dismiss detail perspective as well.
             dismiss()
         } content: {
-            TransactionView(wcMgr: wcMgr, drinkID: drink.id).interactiveDismissDisabled()
+            TransactionView(drinkID: drink.id).interactiveDismissDisabled()
         }
     }
 }

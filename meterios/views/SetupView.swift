@@ -9,9 +9,6 @@ import SwiftUI
 import OSLog
 
 struct SetupView: View {
-    @AppStorage("meteHostAddr") private var meteHostAddr = ""
-    @AppStorage("meteUserID") private var meteUserID = -1
-    
     @State private var tmpAddress: String = "mete.chaosdorf.space"
     @State private var tmpUsers: Array<User> = []
     @State private var selectedUserID: Int = 0
@@ -27,12 +24,6 @@ struct SetupView: View {
     @State private var saveButtonEnabled: Bool = false
     
     @Environment(\.dismiss) private var dismiss
-    
-    init() {
-        if meteHostAddr != "" {
-            self.tmpAddress = meteHostAddr
-        }
-    }
     
     func tryConnect() {
         // If there was a previous connection attempt, the user list and save button might still be visible - hide them again
@@ -54,7 +45,8 @@ struct SetupView: View {
             // Create test connector
             do {
                 // Try out the connection
-                tmpUsers = try await BackendConnector().GetUsers(baseAddr: tmpAddress)
+                let tmpConnector = MeteClient(address: tmpAddress, userID: -1)
+                tmpUsers = try await tmpConnector.GetUsers()
                 connectionStatus = String(localized: "CONNECTION_SUCCESSFUL")
                 connectionStatusIcon = "checkmark.icloud.fill"
                 connectionStatusColor = .green
@@ -101,7 +93,7 @@ struct SetupView: View {
             // Connection
             Section(content: {
                 // Address field
-                TextField(text: $tmpAddress, label: { Text(meteHostAddr) })
+                TextField(text: $tmpAddress, label: { Text(tmpAddress) })
                     .textInputAutocapitalization(.never)
                     .disableAutocorrection(true)
                     .focused($connectionFiledFocused)
@@ -146,8 +138,7 @@ struct SetupView: View {
             // Save button
             Section {
                 Button(action: {
-                    meteHostAddr = tmpAddress
-                    meteUserID = selectedUserID
+                    AccountManager.default.AddAccount(Account(address: tmpAddress, userID: selectedUserID))
                     dismiss()
                 }) {
                     Text(String(localized: "SAVE_CONNECTION_SETTINGS")).frame(maxWidth: .infinity)

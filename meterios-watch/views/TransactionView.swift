@@ -8,7 +8,8 @@
 import SwiftUI
 
 struct TransactionView: View {
-    private var wcMgr: WCManager
+    @EnvironmentObject var wcMgr: WCManager
+
     private var drinkID: Int
     
     @State var statusLine = String(localized: "BOOKING")
@@ -22,8 +23,7 @@ struct TransactionView: View {
     @State var backendBookTimer: Timer?
     @State var backendTimerReady: Bool = false
     
-    init(wcMgr: WCManager, drinkID: Int) {
-        self.wcMgr = wcMgr
+    init(drinkID: Int) {
         self.drinkID = drinkID
     }
     

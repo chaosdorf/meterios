@@ -8,9 +8,6 @@
 import SwiftUI
 
 struct TransactionView: View {
-    @AppStorage("meteHostAddr") private var meteHostAddr = ""
-    @AppStorage("meteUserID") private var meteUserID = -1
-    
     var drinkID: Int
     var drinkAmount: Int
     
@@ -43,7 +40,7 @@ struct TransactionView: View {
             do {
                 // Try to book the drink(s)
                 for _ in 1...drinkAmount {
-                    try await BackendConnector().BookDrink(baseAddr: meteHostAddr, userID: meteUserID, drinkID: drinkID)
+                    try await AccountManager.default.CurrentAccount()!.GetClient().BookDrink(drinkID)
                 }
                 statusLine = SalutManager.getSalute()
                 backendTimerReady = true
@@ -57,27 +54,29 @@ struct TransactionView: View {
     }
     
     var body: some View {
-        // Green checkmark or progress indicator
-        if backendTimerReady {
-            Image(systemName: "checkmark.circle.fill")
+        if AccountManager.default.CurrentAccount() != nil {
+            // Green checkmark or progress indicator
+            if backendTimerReady {
+                Image(systemName: "checkmark.circle.fill")
+                    .font(.title)
+                    .foregroundStyle(.green)
+            } else {
+                ProgressView()
+            }
+
+            // Status line, on success with salute
+            Text(statusLine)
                 .font(.title)
-                .foregroundStyle(.green)
-        } else {
-            ProgressView()
+                .onAppear(perform: {
+                    closeTimer = Timer.scheduledTimer(withTimeInterval: 1.5, repeats: false) { timer in
+                        closeTimerReady = true
+                        maybeDismiss()
+                    }
+                    backendBookTimer = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: false) { timer in
+                        book()
+                    }
+                })
+                .sensoryFeedback(.success, trigger: backendTimerReady)
         }
-        
-        // Status line, on success with salute
-        Text(statusLine)
-            .font(.title)
-            .onAppear(perform: {
-                closeTimer = Timer.scheduledTimer(withTimeInterval: 1.5, repeats: false) { timer in
-                    closeTimerReady = true
-                    maybeDismiss()
-                }
-                backendBookTimer = Timer.scheduledTimer(withTimeInterval: 0.5, repeats: false) { timer in
-                    book()
-                }
-            })
-            .sensoryFeedback(.success, trigger: backendTimerReady)
     }
 }

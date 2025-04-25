@@ -9,11 +9,11 @@ import SwiftUI
 
 @main
 struct meteriosWatchApp: App {
-    private var wcMgr = WCManager()
-    
+    @StateObject var wcMgr = WCManager()
+
     var body: some Scene {
         WindowGroup {
-            ContentView(wcMgr)
+            ContentView().environmentObject(wcMgr)
         }
     }
 }

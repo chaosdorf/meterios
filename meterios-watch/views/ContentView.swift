@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct ContentView: View {
-    private var wcMgr: WCManager
+    @EnvironmentObject var wcMgr: WCManager
     
     @State private var favouriteDrinks: Array<Drink> = []
     @State private var availableDrinks: Array<Drink> = []
@@ -16,10 +16,6 @@ struct ContentView: View {
     @State private var showUpdateError: Bool = false
     @State private var updateError: String = ""
     @State private var updateErrorCount: Int = 0
-    
-    init(_ wcMgr: WCManager) {
-        self.wcMgr = wcMgr
-    }
     
     // update performs a full update from the paired device, covering connection info (user ID and backend address) and list of drinks
     func update() {
@@ -55,14 +51,14 @@ struct ContentView: View {
                         Section(String(localized: "FAVOURITES")) {
                             ForEach(favouriteDrinks) { drink in
                                 NavigationLink(drink.name) {
-                                    DrinkDetailView(wcMgr: wcMgr, drink: drink)
+                                    DrinkDetailView(drink: drink)
                                 }
                             }
                         }
                         Section(String(localized: "DRINKS")) {
                             ForEach(availableDrinks) { drink in
                                 NavigationLink(drink.name) {
-                                    DrinkDetailView(wcMgr: wcMgr, drink: drink)
+                                    DrinkDetailView(drink: drink)
                                 }
                             }
                         }
