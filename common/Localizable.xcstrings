@@ -23,6 +23,12 @@
       },
       "shouldTranslate" : false
     },
+    "? €" : {
+      "shouldTranslate" : false
+    },
+    "? mg" : {
+      "shouldTranslate" : false
+    },
     "%@" : {
       "localizations" : {
         "de" : {
@@ -47,6 +53,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Account"
+          }
+        }
+      }
+    },
+    "ACCOUNTS" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accounts"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accounts"
           }
         }
       }
@@ -424,6 +446,22 @@
         }
       }
     },
+    "NO_PRICE" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kein Preis"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No price"
+          }
+        }
+      }
+    },
     "OPEN_PROFILE_IN_BROWSER" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -539,6 +577,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Save connection settings"
+          }
+        }
+      }
+    },
+    "SWITCH_ACCOUNT" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Account wechseln"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Switch Account"
           }
         }
       }

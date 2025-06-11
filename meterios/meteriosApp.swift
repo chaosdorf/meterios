@@ -13,10 +13,13 @@ struct meteriosApp: App {
 
     var body: some Scene {
         WindowGroup {
-            if AccountManager.default.CurrentAccount() != nil {
-                MainView()
+            if AccountManager.default.CurrentAccount() == nil {
+                UserListView()
             } else {
-                SetupView()
+                MainView().transition(AnyTransition.asymmetric(
+                    insertion: .move(edge: .leading),
+                    removal: .move(edge: .trailing)
+                ))
             }
         }
     }

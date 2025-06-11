@@ -7,6 +7,7 @@
 
 import Foundation
 import SwiftUI
+import OSLog
 
 /// **AsyncImageWithPlaceholder** wraps AsyncImage, showing a Spinner while loading and a question mark in case of errors.
 struct AsyncImageWithPlaceholder : View {
@@ -25,7 +26,7 @@ struct AsyncImageWithPlaceholder : View {
             .frame(width: width, height: height)
     }
 
-    /// Creates a new instance of AsyncImageWithPlaceholder, loading the image pointed to by url, with exact measures of width by height
+    // Creates a new instance of AsyncImageWithPlaceholder, loading the image pointed to by url, with exact measures of width by height
     init(url: URL? = nil, width: CGFloat, height: CGFloat) {
         self.url = url
         self.width = width
@@ -42,7 +43,8 @@ struct AsyncImageWithPlaceholder : View {
                     .frame(width: self.width, height: self.height)
                     .clipShape(baseShape)
             } else if phase.error != nil {
-                // Error, display a dummy image (question mark)
+                // Error, log and display a dummy image (question mark)
+                let _ = Logger().error("Error loading image: \(phase.error)")
                 ZStack {
                     baseShapeView
                     Text("?")

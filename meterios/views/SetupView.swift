@@ -10,10 +10,10 @@ import OSLog
 
 struct SetupView: View {
     @State private var tmpAddress: String = "mete.chaosdorf.space"
-    @State private var tmpUsers: Array<User> = []
+    @State private var tmpUsers: Array<MeteClientUser> = []
     @State private var selectedUserID: Int = 0
     
-    @FocusState private var connectionFiledFocused: Bool
+    @FocusState private var connectionFieldFocused: Bool
     @State private var connectionStatus: String?
     @State private var connectionStatusColor: Color?
     @State private var connectionStatusIcon: String?
@@ -31,39 +31,35 @@ struct SetupView: View {
         saveButtonEnabled = false
         
         // Update status
-        connectionStatus = String(format: String(localized: "CONNECTING_TO_FMT"), tmpAddress)
-        connectionStatusIcon = "network"
-        connectionStatusColor = .blue
-        connectionStatusProgressVisible = true
-        connectionStatusVisible = true
+        updateConnStatus(String(format: String(localized: "CONNECTING_TO_FMT"), tmpAddress), statusIcon: "network", progressVisible: true)
         
         // Connect to the server asynchronously
         Task {
             // Un-Focus the address field to hide keyboard
-            connectionFiledFocused = false
+            connectionFieldFocused = false
             
             // Create test connector
             do {
                 // Try out the connection
                 let tmpConnector = MeteClient(address: tmpAddress, userID: -1)
                 tmpUsers = try await tmpConnector.GetUsers()
-                connectionStatus = String(localized: "CONNECTION_SUCCESSFUL")
-                connectionStatusIcon = "checkmark.icloud.fill"
-                connectionStatusColor = .green
-                connectionStatusProgressVisible = false
-                connectionStatusVisible = true
+                updateConnStatus(String(localized: "CONNECTION_SUCCESSFUL"), statusIcon: "checkmark.icloud.fill", color: .green, progressVisible: false)
                 userListVisible = true
             } catch {
-                connectionStatus = error.localizedDescription
-                connectionStatusIcon = "bolt.horizontal.circle.fill"
-                connectionStatusColor = .red
-                connectionStatusProgressVisible = false
-                connectionStatusVisible = true
+                updateConnStatus(error.localizedDescription, statusIcon: "bolt.horizontal.circle.fill", color: .red, progressVisible: false)
                 let _ = Logger().error("Failed to connect to new backend \(tmpAddress): \(error)")
             }
         }
     }
-    
+
+    func updateConnStatus(_ statusText: String, statusIcon: String = "", color: Color = .blue, progressVisible: Bool = true) {
+        connectionStatus = statusText
+        connectionStatusIcon = statusIcon
+        connectionStatusColor = color
+        connectionStatusProgressVisible = progressVisible
+        connectionStatusVisible = statusText != ""
+    }
+
     var body: some View {
         // Meterios banner
         ZStack {
@@ -96,7 +92,7 @@ struct SetupView: View {
                 TextField(text: $tmpAddress, label: { Text(tmpAddress) })
                     .textInputAutocapitalization(.never)
                     .disableAutocorrection(true)
-                    .focused($connectionFiledFocused)
+                    .focused($connectionFieldFocused)
                     .onSubmit {
                         tryConnect()
                     }
@@ -126,7 +122,7 @@ struct SetupView: View {
             // User selection
             if userListVisible {
                 Picker(String(localized: "ACCOUNT"), selection: $selectedUserID, content: {
-                    ForEach(tmpUsers, id: \.self.meteID) { (user: User) in
+                    ForEach(tmpUsers, id: \.self.meteID) { (user: MeteClientUser) in
                         Text(user.displayName).tag(user.displayName)
                     }
                 })
@@ -138,7 +134,9 @@ struct SetupView: View {
             // Save button
             Section {
                 Button(action: {
-                    AccountManager.default.AddAccount(Account(address: tmpAddress, userID: selectedUserID))
+                    let newAcc = Account(address: tmpAddress, userID: selectedUserID)
+                    AccountManager.default.AddAccount(newAcc)
+                    AccountManager.default.SelectAccount(newAcc)
                     dismiss()
                 }) {
                     Text(String(localized: "SAVE_CONNECTION_SETTINGS")).frame(maxWidth: .infinity)

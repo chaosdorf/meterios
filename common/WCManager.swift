@@ -15,11 +15,9 @@ enum WCMeteriosMessageTypes: String {
 
 /// **WCManager** managed the Meterios-specific communication between an iOS and an watchOS device
 class WCManager: NSObject, WCSessionDelegate, ObservableObject {
-    private var accountManager: AccountManager
     private let session: WCSession = WCSession.default
     
     override init() {
-        self.accountManager = AccountManager.default
         super.init()
         
         if (WCSession.isSupported()) {
@@ -40,7 +38,7 @@ class WCManager: NSObject, WCSessionDelegate, ObservableObject {
     func session(_ session: WCSession, didReceiveMessage message: [String : Any], replyHandler: @escaping ([String : Any]) -> Void) {
 #if os(iOS)
         // Prevent crashes when WCSession is received before AccountManager is ready
-        if accountManager.CurrentAccount() == nil {
+        if AccountManager.default.CurrentAccount() == nil {
             print("Request encountered in WCSession, but AccountManager is not ready.")
             return
         }
@@ -50,9 +48,9 @@ class WCManager: NSObject, WCSessionDelegate, ObservableObject {
         case WCMeteriosMessageTypes.DrinkList.rawValue:
             // Request for a list of available drinks
             Task {
-                let drinks = try await accountManager.CurrentAccount()!.GetClient().GetDrinks()
-                let favouriteDrinks = drinks.filter({  FavouritesManager.default.IsFavourite($0.id) && $0.active })
-                let availableDrinks = drinks.filter({ !FavouritesManager.default.IsFavourite($0.id) && $0.active })
+                let drinks = try await AccountManager.default.CurrentAccount()!.GetDrinks()
+                let favouriteDrinks = drinks.filter({  AccountManager.default.CurrentAccount()!.IsFavourite($0.id) && $0.active })
+                let availableDrinks = drinks.filter({ !AccountManager.default.CurrentAccount()!.IsFavourite($0.id) && $0.active })
                 // note that drinks which are not active/available are not sent to the watch - the screen is too small to waste pixels.
                 
                 // Create a plist-compatible variant of the Drink object containing the required information
@@ -70,7 +68,7 @@ class WCManager: NSObject, WCSessionDelegate, ObservableObject {
                 do {
                     // Book
                     let drinkID = message["drinkID"] as! Int
-                    try await accountManager.CurrentAccount()!.GetClient().BookDrink(drinkID)
+                    try await AccountManager.default.CurrentAccount()!.BookDrink(drinkID)
                     replyHandler([
                         "salut": SalutManager.getSalute()
                     ])
@@ -92,7 +90,7 @@ class WCManager: NSObject, WCSessionDelegate, ObservableObject {
     }
     
     // requestDrinksList requests the list of drinks available at the backend from the paired device
-    func requestDrinksList(replyHandler: @escaping (Array<Drink>, Array<Drink>) -> Void, errorHandler: @escaping ((any Error)?) -> Void) {
+    func requestDrinksList(replyHandler: @escaping (Array<MeteClientDrink>, Array<MeteClientDrink>) -> Void, errorHandler: @escaping ((any Error)?) -> Void) {
         session.sendMessage([
             "request": WCMeteriosMessageTypes.DrinkList.rawValue
         ], replyHandler: { reply in
@@ -100,8 +98,8 @@ class WCManager: NSObject, WCSessionDelegate, ObservableObject {
             let availableDrinks = reply["availableDrinks"] as! Array<String>
             
             // Create Drink objects from response
-            let favouriteDrinksArray = favouriteDrinks.map { drink in try! JSONDecoder().decode(Drink.self, from: Data(base64Encoded: drink)!) }
-            let availableDrinksArray = availableDrinks.map { drink in try! JSONDecoder().decode(Drink.self, from: Data(base64Encoded: drink)!) }
+            let favouriteDrinksArray = favouriteDrinks.map { drink in try! JSONDecoder().decode(MeteClientDrink.self, from: Data(base64Encoded: drink)!) }
+            let availableDrinksArray = availableDrinks.map { drink in try! JSONDecoder().decode(MeteClientDrink.self, from: Data(base64Encoded: drink)!) }
             
             // enjoy your drinks, replyHandler!
             replyHandler(favouriteDrinksArray, availableDrinksArray)

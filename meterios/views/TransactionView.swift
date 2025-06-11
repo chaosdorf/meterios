@@ -40,7 +40,7 @@ struct TransactionView: View {
             do {
                 // Try to book the drink(s)
                 for _ in 1...drinkAmount {
-                    try await AccountManager.default.CurrentAccount()!.GetClient().BookDrink(drinkID)
+                    try await AccountManager.default.CurrentAccount()!.BookDrink(drinkID)
                 }
                 statusLine = SalutManager.getSalute()
                 backendTimerReady = true

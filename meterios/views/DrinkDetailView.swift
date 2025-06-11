@@ -9,7 +9,7 @@ import SwiftUI
 import OSLog
 
 struct DrinkDetail: View {
-    private var drink: Drink
+    private var drink: MeteClientDrink
     @State private var drinkAmount: Int = 1
     @State var shouldShowTransactionSheet = false
     @State var overrideDeactivatedState: Bool = false
@@ -18,7 +18,7 @@ struct DrinkDetail: View {
 
     @Environment(\.dismiss) private var dismiss
 
-    init(drink: Drink) {
+    init(drink: MeteClientDrink) {
         self.drink = drink
     }
 
@@ -31,19 +31,27 @@ struct DrinkDetail: View {
                         Spacer()
                         VStack() {
                             // Displays the drink image asynchronously
-                            AsyncImageWithPlaceholder(url: URL(string: "https://\(AccountManager.default.CurrentAccount()!.GetAccount().GetAddress())/\(drink.logoURL)"), width: 300, height: 300).fixedSize()
+                            AsyncImageWithPlaceholder(url: URL(string: "https://\(AccountManager.default.CurrentAccount()!.address)/\(drink.logoURL)"), width: 300, height: 300).fixedSize()
 
                             // Basic drink information
                             VStack(alignment: .center) {
                                 Text("\(drink.name)").font(.largeTitle).fontWeight(.bold)
                                 HStack {
                                     VStack {
-                                        Text(String(format: "%img", drink.caffeine)).fontWeight(.bold)
+                                        if drink.caffeine != nil {
+                                            Text(String(format: "%img", drink.caffeine!)).fontWeight(.bold)
+                                        } else {
+                                            Text("? mg").fontWeight(.bold)
+                                        }
                                         Text(String(localized: "CAFFEINE")).fontWeight(Font.Weight.thin)
                                     }.fixedSize()
                                     Divider()
                                     VStack {
-                                        Text(drink.GetPrice().formatted(.currency(code: "EUR"))).fontWeight(.bold)
+                                        if drink.price != nil {
+                                            Text(drink.price!.formatted(.currency(code: "EUR"))).fontWeight(.bold)
+                                        } else {
+                                            Text("? €").fontWeight(.bold)
+                                        }
                                         Text(String(localized: "PRICE")).fontWeight(Font.Weight.thin)
                                     }
                                 }
@@ -57,10 +65,10 @@ struct DrinkDetail: View {
                 Section() {
                     Toggle(String(localized: "FAVOURITE"), isOn: $isFavourite).toggleStyle(SwitchToggleStyle(tint: .blue))
                         .onAppear(perform: {
-                            isFavourite = FavouritesManager.default.IsFavourite(drink.id)
+                            isFavourite = AccountManager.default.CurrentAccount()!.IsFavourite(drink.id)
                         })
                         .onDisappear(perform: {
-                            FavouritesManager.default.SetFavourite(drinkID: self.drink.id, shouldBeFavourite: isFavourite)
+                            AccountManager.default.CurrentAccount()!.SetFavourite(drinkID: self.drink.id, shouldBeFavourite: isFavourite)
                         })
                 }
 
@@ -78,7 +86,11 @@ struct DrinkDetail: View {
                     HStack {
                         Text(String(localized: "TOTAL_SUM"))
                         Spacer()
-                        Text((self.drink.GetPrice() * Float(self.drinkAmount)).formatted(.currency(code: "EUR"))).fontWeight(.bold)
+                        if self.drink.price != nil {
+                            Text((self.drink.price! * Float(self.drinkAmount)).formatted(.currency(code: "EUR"))).fontWeight(.bold)
+                        } else {
+                            Text(String(localized: "NO_PRICE")).fontWeight(.bold)
+                        }
                     }
                 }
 
